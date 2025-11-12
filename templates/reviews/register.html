@@ -1,0 +1,45 @@
+{% extends 'reviews/base.html' %}
+
+{% block content %}
+
+<div class="row justify-content-center mt-5">
+
+    <div class="col-md-6">
+
+        <div class="card">
+            <div class="card-body">
+                <h2 class="card-title text-center">Crear Cuenta</h2>
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+                        <label for="nombre" class="form-label">Nombre:</label>
+                        <input id="nombre" type="text" name="nombre" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="correo" class="form-label">Correo Electrónico (Será tu username):</label>
+                        <input id="correo" type="email" name="correo" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="contraseña" class="form-label">Contraseña:</label>
+                        <input id="contraseña" type="password" name="contraseña" class="form-control" required>
+                    </div>
+
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary">Registrarse</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="text-center mt-3">
+            <p>¿Ya tienes cuenta? <a href="{% url 'reviews:login' %}">Inicia Sesión aquí</a></p>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends 'reviews/base.html' %}
+
+{% block content %}
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Últimos Avisos</h2>
+        <a href="{% url 'reviews:crear_aviso' %}" class="btn btn-primary">Crear Aviso</a>
+    </div>
+
+    {% for aviso in avisos %}
+        <div class="card mb-3">
+
+            {% if aviso.imagen %}
+                <img src="{{ aviso.imagen.url }}" class="card-img-top" alt="{{ aviso.titulo }}" style="max-height: 400px; object-fit: cover;">
+            {% endif %}
+
+            <div class="card-body">
+                <h5 class="card-title">{{ aviso.titulo }}</h5>
+                <p class="card-text">{{ aviso.contenido|linebreaks }}</p>
+            </div>
+
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item">
+                    <strong>Campus:</strong> {{ aviso.campus.nombre }}<br>
+                    <strong>Ubicación:</strong> {{ aviso.ubicacion }}
+                </li>
+                <li class="list-group-item">
+                    <strong>Tipo de Barrera:</strong> {{ aviso.get_tipo_barrera_display }}<br>
+
+                    <strong>Estado:</strong>
+                    <span class="badge
+                        {% if aviso.estado == 'NUE' %}bg-primary{% endif %}
+                        {% if aviso.estado == 'REV' %}bg-warning text-dark{% endif %}
+                        {% if aviso.estado == 'RES' %}bg-success{% endif %}
+                    ">
+                        {{ aviso.get_estado_display }}
+                    </span>
+                </li>
+            </ul>
+
+            <div class="card-footer text-muted">
+                Publicado por <strong>{{ aviso.autor.first_name }}</strong> ({{ aviso.autor.email }})
+                el {{ aviso.fecha_creacion|date:"d M, Y" }}
+                </div>
+        </div>
+    {% empty %}
+        <div class="alert alert-info" role="alert">
+            Aún no hay avisos. ¡Sé el primero en crear uno!
+        </div>
+    {% endfor %}
+
+{% endblock %}

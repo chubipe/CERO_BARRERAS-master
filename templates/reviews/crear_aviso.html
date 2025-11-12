@@ -1,0 +1,67 @@
+{% extends 'reviews/base.html' %}
+
+{% block content %}
+
+<div class="row justify-content-center mt-4">
+
+    <div class="col-md-8">
+
+        <div class="card">
+            <div class="card-body">
+                <h2 class="card-title text-center mb-4">Crear Nuevo Aviso</h2>
+
+                <form method="POST" enctype="multipart/form-data">
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+                        <label for="titulo" class="form-label">Título:</label>
+                        <input id="titulo" type="text" name="titulo" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="campus_id" class="form-label">Selecciona un Campus:</label>
+                        <select id="campus_id" name="campus_id" class="form-select" required>
+                            <option value="" disabled selected>-- Elige un campus --</option>
+                            {% for campus in campuses %}
+                                <option value="{{ campus.id }}">{{ campus.nombre }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="ubicacion" class="form-label">Ubicación (Ej: Edificio A, 2do piso):</label>
+                        <input id="ubicacion" type="text" name="ubicacion" class="form-control">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="tipo_barrera" class="form-label">Tipo de Barrera:</label>
+                        <select id="tipo_barrera" name="tipo_barrera" class="form-select" required>
+                            {% for value, display_name in tipos_barrera %}
+                                <option value="{{ value }}">{{ display_name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="imagen" class="form-label">Adjuntar Imagen (Opcional):</label>
+                        <input id="imagen" type="file" name="imagen" class="form-control" accept="image/*">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="contenido" class="form-label">Descripción del Aviso:</label>
+                        <textarea id="contenido" name="contenido" rows="5" class="form-control" required></textarea>
+                    </div>
+
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary btn-lg">Publicar Aviso</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+
+
+
